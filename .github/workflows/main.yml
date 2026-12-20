@@ -1,0 +1,34 @@
+name: Build Forge 1.8.9 Mod
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java 8
+        uses: actions/setup-java@v4
+        with:
+          java-version: '8'
+          distribution: 'temurin'
+
+      - name: Setup Gradle 2.14
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '2.14'
+
+      - name: Build Mod JAR
+        run: gradle build
+
+      - name: Upload compiled JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: PvPHelperMod-1.8.9
+          path: build/libs/*.jar
